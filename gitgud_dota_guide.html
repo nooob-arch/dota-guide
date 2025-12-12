@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GITGUD AT DOTA - część druga</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --bg-card: #1a1a1a;
+      --bg-card-alt: #222222;
+      --accent: #22d3ee;
+      --accent-dim: #0891b2;
+      --success: #4ade80;
+      --warning: #fb923c;
+      --text: #f5f5f5;
+      --text-muted: #a3a3a3;
+      --border: #333333;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.7;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      color: var(--accent);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    
+    h2 {
+      color: var(--accent);
+      font-size: 1.8rem;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-dim);
+    }
+    
+    h3 {
+      color: var(--text);
+      font-size: 1.3rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+    
+    .card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+    }
+    
+    .card-accent {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+    }
+    
+    .card-highlight {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--accent);
+    }
+    
+    .card-highlight strong {
+      color: var(--accent);
+    }
+    
+    .card-danger {
+      background: #1f1510;
+      border: 2px solid var(--warning);
+    }
+    
+    .card-danger strong {
+      color: var(--warning);
+    }
+    
+    .card-success {
+      background: #101f15;
+      border: 2px solid var(--success);
+    }
+    
+    .card-success strong {
+      color: var(--success);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    
+    .tag {
+      display: inline-block;
+      background: var(--bg-card-alt);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+    
+    strong { color: var(--accent); }
+    
+    code {
+      background: var(--bg-card-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      color: var(--accent);
+    }
+    
+    .formula {
+      background: var(--bg-card-alt);
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Consolas', monospace;
+      text-align: center;
+      margin: 16px 0;
+      font-size: 1.1rem;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    
+    .toc {
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bg-card-alt);
+    }
+    
+    .toc a:hover { color: var(--accent); }
+    
+    .toc span { color: var(--accent); font-weight: bold; margin-right: 12px; }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+    
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--bg-card-alt);
+    }
+    
+    th { color: var(--accent); background: var(--bg-card); }
+    
+    .muted { color: var(--text-muted); }
+    
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>GITGUD AT DOTA</h1>
+<p class="subtitle">część druga — dla zielonych<br><span class="muted">damage, itemy, timingi</span></p>
+
+<div class="toc">
+  <a href="#damage"><span>I.</span> Typy damage'u + matematyka armora</a>
+  <a href="#itemy"><span>II.</span> Itemizacja pod atrybuty</a>
+  <a href="#timingi"><span>III.</span> Timingi pozycji</a>
+  <a href="#powerspikes"><span>IV.</span> Power spikes i visibility</a>
+  <a href="#komunikacja"><span>V.</span> Komunikacja timingów</a>
+  <a href="#ganking"><span>VI.</span> Jak gankować</a>
+  <a href="#laning"><span>VII.</span> Jak wygrywać lane</a>
+  <a href="#teamfights"><span>VIII.</span> Jak wygrywać teamfighty</a>
+</div>
+
+<!-- SEKCJA I: DAMAGE -->
+<h2 id="damage">I. Typy damage'u</h2>
+
+<h3>Physical Damage</h3>
+<p class="muted">right-clicki i większość autoataków</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>Redukowany przez: ARMOR</strong></p>
+    <p class="muted">Każdy punkt armora = ~6% więcej effective HP vs physical. Przy 20 armora dostajesz ok. 45% obrażeń fizycznych (redukcja o ~55%).</p>
+  </div>
+  <div class="card">
+    <p><strong>Źródła:</strong></p>
+    <p>Right-clicki, ataki summonów, niektóre spelle (Slardar crush, Stifling Dagger)</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>PROTIP:</strong> Bohaterowie AGI naturalnie rosną w armor (bo AGI daje armor), a STR nie dostaje armora z leveli. Dlatego na wielu STR core'ach itemy typu AC, Shiva, Lotus robią dużą różnicę w przeżywalności.
+</div>
+
+<p><strong>Jak zadawać więcej:</strong></p>
+<div>
+  <span class="tag">Desolator (-6 armor)</span>
+  <span class="tag">Solar Crest</span>
+  <span class="tag">Assault Cuirass</span>
+  <span class="tag">Slardar ult</span>
+  <span class="tag">Dazzle weave</span>
+</div>
+
+<p><strong>Jak się bronić:</strong></p>
+<div>
+  <span class="tag">Platemail/Shiva</span>
+  <span class="tag">AC</span>
+  <span class="tag">Ghost Scepter</span>
+  <span class="tag">Evasion (Butterfly, Halberd)</span>
+</div>
+
+<div class="card card-highlight">
+  <strong>Ghost Scepter</strong> = physical immunity ale +40% magic dmg taken. Pop it wisely.
+</div>
+
+<!-- ARMOR MATH -->
+<h3>Matematyka Armora — dlaczego to ważne</h3>
+
+<p>Armor reduction działa według wzoru:</p>
+
+<div class="formula">
+  Damage Multiplier = 1 - (0.06 × armor) / (1 + 0.06 × |armor|)
+</div>
+
+<table>
+  <tr><th>Armor</th><th>Damage Taken</th><th>Effective HP multiplier</th></tr>
+  <tr><td>0</td><td>100%</td><td>1.00×</td></tr>
+  <tr><td>5</td><td>77%</td><td>1.30×</td></tr>
+  <tr><td>10</td><td>62.5%</td><td>1.60×</td></tr>
+  <tr><td>15</td><td>52.6%</td><td>1.90×</td></tr>
+  <tr><td>20</td><td>45.5%</td><td>2.20×</td></tr>
+  <tr><td>30</td><td>35.7%</td><td>2.80×</td></tr>
+</table>
+
+<div class="card card-accent">
+  <strong>KLUCZOWE:</strong> Każdy punkt armora daje TYLE SAMO effective HP. Nie ma diminishing returns na armor! Przejście z 0→10 i z 20→30 daje ten sam bonus (+0.6× EHP).
+</div>
+
+<h3>Dlaczego Maelstrom > Deso na AGI carry</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>Problem z Deso gdy grasz AGI:</strong></p>
+    <p>AGI herosi mają WYSOKI base armor (Terrorblade 30+ armor late). Armor reduction ma diminishing returns — im więcej armor ma cel, tym mniej warty jest -6 armor.</p>
+    <p class="muted" style="margin-top: 8px;">-6 armor przeciwko 0 armor = +26% dmg<br>-6 armor przeciwko 20 armor = +12% dmg</p>
+  </div>
+  <div class="card">
+    <p><strong>Dlaczego Maelstrom lepszy:</strong></p>
+    <p>Chain Lightning to <strong>MAGICAL damage</strong> — ignoruje armor całkowicie. Procuje na każdym safe udeżeniu, clearuje wave i jungle szybciej, skaluje z attack speed (który AGI i tak stackuje).</p>
+    <p class="muted" style="margin-top: 8px;">Maelstrom = szybszy farm + AoE w teamfightach<br>Deso = single target, słabnie przeciwko high armor</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>ZASADA:</strong> Deso jest dobre PRZECIWKO nisko-armorowym herom (STR herosi typu Sven, CK, WK mają niski base armor). Jeśli grasz AGI carry który non-stop auto-attackuje — Maelstrom/Mjollnir > Deso.
+</div>
+
+<h3>Magical Damage</h3>
+<p class="muted">większość spelli i nuków</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>Redukowany przez: MAGIC RESISTANCE</strong></p>
+    <p class="muted">Każdy hero ma base 25% magic res. Lion Finger 600 dmg = 450 actual dmg.</p>
+  </div>
+  <div class="card">
+    <p><strong>Źródła:</strong></p>
+    <p>90% nuków w grze, Radiance burn, Shiva aura, większość ultów (Laguna, Finger, Sonic Wave)</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>TIMING:</strong> Magic damage BARDZO słabnie w late game — wszyscy mają więcej HP i BKB. Nukerzy muszą robić tempo early-mid albo stają się bezużyteczni.
+</div>
+
+<p><strong>Jak zadawać więcej:</strong></p>
+<div>
+  <span class="tag">Veil of Discord</span>
+  <span class="tag">Ethereal Blade</span>
+  <span class="tag">Kaya/Bloodstone</span>
+  <span class="tag">Ancient Seal</span>
+</div>
+
+<p><strong>Jak się bronić:</strong></p>
+<div>
+  <span class="tag">BKB</span>
+  <span class="tag">Pipe of Insight</span>
+  <span class="tag">Eternal Shroud</span>
+  <span class="tag">Glimmer Cape</span>
+</div>
+
+<div class="card card-highlight">
+  <strong>BKB</strong> = mandatory na KAŻDEGO core. Jeśli nie wiesz co kupić — BKB. Serio. Po prostu kup BKB.
+</div>
+
+<h3>Pure Damage</h3>
+<p class="muted">true damage 1:1, ignoruje armor i magic res</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>NIE jest redukowany przez nic*</strong></p>
+    <p class="muted">500 pure = 500 HP gone. *Chyba że masz damage reduction (Bristleback, Dispersion, Ursa ult).</p>
+  </div>
+  <div class="card">
+    <p><strong>Źródła:</strong></p>
+    <p>Timber (wszystko), Tinker Laser, OD Orb, Enigma Midnight Pulse, Brain Sap, Silencer Glaives</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>UWAGA:</strong> Pure damage NIE przechodzi przez BKB automatycznie! Spell immunity blokuje SPELL, nie damage type. Sam damage ignoruje resistances.<br><br>
+  <strong>Przykład:</strong> Tinker Laser robi pure damage, ale jest BLOCKOWANY przez BKB (spell nie przechodzi). Natomiast Enigma Midnight Pulse robi pure damage i PRZECHODZI przez BKB (spell pierces immunity). Sprawdzaj na wiki czy spell pierces spell immunity!
+</div>
+
+<div class="card card-highlight">
+  <strong>vs Timber:</strong> Nie kupuj armor. Stack HP (Heart, Satanic). Timber ignoruje armor kompletnie — każdy gold w armor to grief.
+</div>
+
+<!-- SEKCJA II: ITEMY -->
+<h2 id="itemy">II. Itemizacja pod atrybuty</h2>
+
+<h3>Podstawy atrybutów</h3>
+
+<div class="grid">
+  <div class="card">
+    <p style="text-align: center;"><strong>STRENGTH</strong></p>
+    <p>+22 HP / punkt<br>+0.1 HP regen / punkt<br><span class="muted">Primary STR: +1 dmg/punkt</span></p>
+  </div>
+  <div class="card">
+    <p style="text-align: center;"><strong>AGILITY</strong></p>
+    <p>+1 Attack Speed / punkt<br>+0.167 Armor / punkt<br><span class="muted">Primary AGI: +1 dmg/punkt</span></p>
+  </div>
+  <div class="card">
+    <p style="text-align: center;"><strong>INTELLIGENCE</strong></p>
+    <p>+12 Mana / punkt<br>+0.05 Mana regen / punkt<br><span class="muted">Primary INT: +1 dmg/punkt</span></p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>KLUCZOWE:</strong> Primary attribute daje +1 damage (STR/AGI/INT herosi). Universal herosi dostają 0.45 dmg za KAŻDY punkt atrybutu. Dlatego AGI carry kupuje AGI itemy (Butterfly, Manta), a STR carry kupuje STR itemy (Heart, Satanic).
+</div>
+
+<div class="card card-highlight" style="margin-top: 20px;">
+  <strong>PONIŻEJ:</strong> Co kupować JAKO dany typ herosa. Na końcu sekcji znajdziesz też itemizację PRZECIWKO.
+</div>
+
+<h3>STR herosi — Sven, CK, WK, Naix, Mars, Bristle</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>DAMAGE:</strong></p>
+    <p><strong>Armlet</strong> — core item, toggling wymaga skilla<br>
+    <strong>Echo Sabre → Harpoon</strong> — gap close + burst<br>
+    <strong>Desolator</strong> — dobry burst, minus armor pomaga całej drużynie<br>
+    <strong>AC</strong> — armor aura + AS + minus armor</p>
+  </div>
+  <div class="card">
+    <p><strong>SURVIVABILITY:</strong></p>
+    <p><strong>Heart</strong> — late game regen poza walką<br>
+    <strong>Satanic</strong> — lifesteal + dispel + unholy rage<br>
+    <strong>BKB</strong> — ZAWSZE, nawet tanki potrzebują BKB<br>
+    <strong>Blink</strong> — na initiatorów, mobility > stats</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>BUILD:</strong> Armlet → BKB → Deso/AC → Heart/Satanic
+</div>
+
+<h3>AGI herosi — PA, Jugg, AM, TB, Drow, Spec</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>DAMAGE:</strong></p>
+    <p><strong>Manta</strong> — dispel + illusions + stats, core<br>
+    <strong>Butterfly</strong> — evasion + massive AGI<br>
+    <strong>Diffusal</strong> — mana burn, counter WK/Medusa<br>
+    <strong>Skadi</strong> — all stats + slow, illu heroes love it</p>
+  </div>
+  <div class="card">
+    <p><strong>FARM / SURVIVAL:</strong></p>
+    <p><strong>Battle Fury</strong> — farming, AM/Jugg/PA<br>
+    <strong>Maelstrom → Mjollnir</strong> — farm + teamfight AoE<br>
+    <strong>Satanic</strong> — lifesteal + dispel<br>
+    <strong>BKB</strong> — tak, AGI carry też. bez BKB = stunlocked</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>AGI = ARMOR:</strong> Bohaterowie AGI naturalnie rosną w armor z poziomami, więc rzadko potrzebują dodatkowych armor itemów. Skup się na damage + HP.
+</div>
+
+<div class="card card-highlight">
+  <strong>BUILD:</strong> BF/Maelstrom → Manta → BKB → Butterfly/Skadi → Satanic
+</div>
+
+<h3>INT herosi — Lina, Zeus, QOP, Storm, Invoker</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>SPELL DAMAGE:</strong></p>
+    <p><strong>Kaya → Bloodstone/Y&K</strong> — spell amp<br>
+    <strong>Veil</strong> — magic amp aura, early spike<br>
+    <strong>Ethereal Blade</strong> — +40% magic dmg na cel<br>
+    <strong>Aghs/Shard</strong> — hero-specific power</p>
+  </div>
+  <div class="card">
+    <p><strong>UTILITY:</strong></p>
+    <p><strong>Eul's</strong> — setup, dispel, mana regen<br>
+    <strong>Aether → Octarine</strong> — cast range + CDR<br>
+    <strong>Linken's</strong> — blokuje targeted spelle, vs Doom/LC<br>
+    <strong>Blink</strong> — mobilność, initiatorzy tego potrzebują</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>BUILD:</strong> Bottle → Eul's/Kaya → BKB → Aghs → Octarine/Bloodstone
+</div>
+
+<h3>Itemizacja PRZECIWKO</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>PRZECIWKO STR (tanki, initiatorzy):</strong></p>
+    <p><strong>Desolator</strong> — minus armor, STR herosi mają niski base armor<br>
+    <strong>Halberd</strong> — disarm na prawo-klikających<br>
+    <strong>Silver Edge</strong> — break na pasywki (Bristle, Spec)<br>
+    <strong>Skadi</strong> — slow + redukcja regena (vs Heart)<br>
+    <strong>Shiva</strong> — slow AS + redukcja heal<br>
+    <strong>Vessel</strong> — redukcja regena, tani counter</p>
+  </div>
+  <div class="card">
+    <p><strong>PRZECIWKO AGI (carry, prawo-klik):</strong></p>
+    <p><strong>Ghost Scepter</strong> — fizyczna immunność na 4s<br>
+    <strong>Halberd</strong> — disarm, must have vs PA/Troll<br>
+    <strong>Blade Mail</strong> — odbija damage, risk dla burstera<br>
+    <strong>AC/Shiva</strong> — armor + slow AS<br>
+    <strong>MKB</strong> — counter evasion (Butterfly, PA)</p>
+  </div>
+</div>
+
+<div class="card">
+  <p><strong>PRZECIWKO INT (nukerzy, casterzy):</strong></p>
+  <p><strong>BKB</strong> — spell immunity, oczywiste<br>
+  <strong>Pipe</strong> — magic res aura dla całego teamu<br>
+  <strong>Glimmer</strong> — magic res + invis, save item<br>
+  <strong>Eternal Shroud</strong> — magic lifesteal + barrier<br>
+  <strong>Linken's</strong> — block single target (Doom, Lasso, Hex)</p>
+</div>
+
+<!-- SEKCJA III: TIMINGI -->
+<h2 id="timingi">III. Timingi pozycji</h2>
+
+<h3>Position 1 — CARRY</h3>
+<p class="muted">safelane, priorytet farmy, warunek wygranej late game</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>TIMINGI:</strong></p>
+    <p><strong>12-16 min:</strong> Farming item (BF, Maelstrom). Przejście do jungli.<br>
+    <strong>20-25 min:</strong> Fighting item (Manta, BKB). Można dołączyć do walki o Rosha.<br>
+    <strong>25-30 min:</strong> 2-3 duże itemy. Power spike — MUSISZ wygrywać fighty.<br>
+    <strong>35+ min:</strong> Pełny build. Late game carry błyszczy. High ground push.</p>
+  </div>
+  <div class="card">
+    <p><strong>PRIORYTETY:</strong></p>
+    <p><strong>1. FARM</strong> — nie miss ŻADNEGO creep wave. Jungle między wavami.<br>
+    <strong>2. OBJECTIVES</strong> — Rosh > Tower > Farm. Ale TYLKO jeśli safe.<br>
+    <strong>3. FIGHTS</strong> — dołączaj tylko do tych które WYGRASZ. Nie TP w przegraną walkę.</p>
+  </div>
+</div>
+
+<div class="card card-danger">
+  <strong>NAJWIĘKSZY GRZECH:</strong> Umierasz z pełnym ekwipunkiem i nie masz buybacka. Jeden taki błąd = przegrana gra. 60+ sekund bez carry = enemy bierze Rosha, towery, throne.
+</div>
+
+<h3>Position 2 — MID</h3>
+<p class="muted">tempo controller, early-mid playmaker</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>TIMINGI:</strong></p>
+    <p><strong>6 min:</strong> Level 6 + power rune. PIERWSZY timing na gank/kill.<br>
+    <strong>10-12 min:</strong> Pierwszy item (Eul's, Orchid, Blink). Bądź aktywny na mapie.<br>
+    <strong>15-20 min:</strong> Szczyt mocy. Wygrywaj fighty, bierz towery, RÓB SPACE.<br>
+    <strong>25+ min:</strong> Zależy od herosa. Tempo mid (QOP) słabnie, scaling mid (Storm) rozkręca się.</p>
+  </div>
+  <div class="card">
+    <p><strong>PRIORYTETY:</strong></p>
+    <p><strong>1. TEMPO</strong> — wykorzystuj power spiki. Rotuj, zabijaj, bierz towery.<br>
+    <strong>2. SPACE</strong> — rób przestrzeń dla carry. Przyciągaj uwagę na siebie.<br>
+    <strong>3. FARM</strong> — bierz to czego carry nie bierze. Niebezpieczne lane'y, triangle.</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>ZŁOTA ZASADA:</strong> "mam item, idę robić" — nie czekaj na perfect moment. Twój timing jest TERAZ.
+</div>
+
+<h3>Position 3 — OFFLANE</h3>
+<p class="muted">initiator, frontline, enemy carry disruptor</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>TIMINGI:</strong></p>
+    <p><strong>6-8 min:</strong> Level 6. Możesz spróbować zabić enemy carry albo rotować na mid.<br>
+    <strong>10-14 min:</strong> BLINK timing. NAJWAŻNIEJSZY moment. Initiation online.<br>
+    <strong>15-20 min:</strong> Zbieranie T1 towerów. Grupujcie się, pushujcie, walczcie. Zabierajcie mapę.<br>
+    <strong>25+ min:</strong> Aura items, team utility. Pipe, AC, Crimson. Frontline.</p>
+  </div>
+  <div class="card">
+    <p><strong>PRIORYTETY:</strong></p>
+    <p><strong>1. INITIATE</strong> — zacznij walkę. Blink in, łap, stunuj. TY decydujesz KIEDY walczymy.<br>
+    <strong>2. FRONTLINE</strong> — absorbuj damage. Stój z przodu. Bierz spelle na siebie.<br>
+    <strong>3. DISRUPT</strong> — make enemy carry's life hell. Zone, dive, don't let farm.</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>BLINK TIMING:</strong> Masz 12 min blink na Mars/Axe/Centaur? ZAWOŁAJ FIGHT. Team musi wiedzieć że jesteś online.
+</div>
+
+<h3>Position 4 — SOFT SUPPORT</h3>
+<p class="muted">roamer, playmaker, greedy support</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>TIMINGI:</strong></p>
+    <p><strong>2-4 min:</strong> Rotacja na mid z runą? Gank na carry? Rób coś.<br>
+    <strong>5-7 min:</strong> Level 6. Tusk sigil, ES ult. Szukaj killi.<br>
+    <strong>10-15 min:</strong> Utility item (Force, Glimmer, Vessel). Wspieraj drużynę.<br>
+    <strong>15+ min:</strong> Grupuj się, smokuj, szukaj pickoffów. Wardy, sentry, gra o vision.</p>
+  </div>
+  <div class="card">
+    <p><strong>PRIORYTETY:</strong></p>
+    <p><strong>1. MAKE PLAYS</strong> — szukaj killi. Rotuj. Smokuj. Destabilizuj przeciwnika.<br>
+    <strong>2. VISION</strong> — wards, dewards. Map control. Info > gold.<br>
+    <strong>3. UTILITY</strong> — Force, Glimmer, Vessel. Save/disable items > personal.</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>SMOKE:</strong> Jest 10 min i noc? SMOKE na mid/carry. To twoja robota, nie czekaj aż ktoś powie.
+</div>
+
+<h3>Position 5 — HARD SUPPORT</h3>
+<p class="muted">babysitter, sacrificial lamb, team enabler</p>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>TIMINGI:</strong></p>
+    <p><strong>0-7 min:</strong> LANE. Carry ma priority. Harass, pull, zone. ON farmuje, nie ty.<br>
+    <strong>7-10 min:</strong> Carry jungle? Take lane xp. Stack camps. Ward rune spots.<br>
+    <strong>10-20 min:</strong> Prewarduj objectivy (tormentor, rosh). Bądź z drużyną.<br>
+    <strong>20+ min:</strong> Vision control, save items. Twoja śmierć = OK jeśli carry żyje.</p>
+  </div>
+  <div class="card">
+    <p><strong>PRIORYTETY:</strong></p>
+    <p><strong>1. CARRY</strong> — carry ma priorytet. Wszystko dla niego. Ratuj. Wspieraj. Chroń.<br>
+    <strong>2. VISION</strong> — wardy, dewardy, dust, sentry. TWOJA odpowiedzialność.<br>
+    <strong>3. UMIERANIE</strong> — tak, umieranie. Giń zamiast carry. Baituj. To twoja robota.</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>NO EGO:</strong> 0-8-25? Gratz. 25 assists = carry has 25 kills. You're doing your job.
+</div>
+
+<!-- SEKCJA IV: POWER SPIKES -->
+<h2 id="powerspikes">IV. Power Spikes i Visibility</h2>
+
+<h3>Power Spikes — kiedy jesteś silny?</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>TYPOWE POWER SPIKES:</strong></p>
+    <p><strong>Level 6</strong> — ult online. Huge spike na większość herosów.<br>
+    <strong>Key item</strong> — Axe blink, QOP Orchid, PA BF. MUSISZ act on it.<br>
+    <strong>Talent tier</strong> — lvl 10, 15, 20. Some talents są game-changing.<br>
+    <strong>Shard/Aghs</strong> — 15 min shard, aghs timing. Check if it changes game.</p>
+  </div>
+  <div class="card">
+    <p><strong>KIEDY JESTEŚ WEAK:</strong></p>
+    <p><strong>Pre-key item</strong> — AM przed BF, Spec przed Radiance. FARM.<br>
+    <strong>Ult on CD</strong> — Enigma bez BH, Tide bez Ravage. Dodge fight.<br>
+    <strong>Late game jako tempo hero</strong> — QOP, Puck po 35 min słabną.<br>
+    <strong>Enemy has counter</strong> — BKB vs magic, MKB vs evasion.</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>PRZYKŁAD AXE BLINK:</strong> 12 min blink = WALCZ TERAZ. 18 min blink = timing przegapiony, przeciwnik ma odpowiedzi. Okno zamknięte.
+</div>
+
+<div class="card card-highlight">
+  <strong>ZASADA:</strong> Silny = walcz. Słaby = farm. Proste, ale ludzie to totalnie ignorują.
+</div>
+
+<h3>Visibility — twoja pozycja = informacja</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>SUPPORT NA LINII = SYGNAŁ:</strong></p>
+    <p><strong>Pokazujesz się</strong> → przeciwnik wie że może grać agresywnie na innych liniach.<br>
+    <strong>Znikasz z mapy</strong> → przeciwnik musi szanować. Smoke? Gank? Kto wie.<br>
+    <strong>Widać cię stackującego</strong> → przeciwnik mid wie że jest safe. Zero presji.<br>
+    <strong>Rotacja = presja na twoją linię</strong> → jak jako support pokażesz się na midzie, to twój carry zostaje sam i przeciwnik to widzi. Może wejść agresywnie.</p>
+  </div>
+  <div class="card">
+    <p><strong>PRAKTYCZNE WNIOSKI:</strong></p>
+    <p><strong>Rotuj przez fog</strong> — nie telegrafuj ruchu. Idź przez drzewa/fog.<br>
+    <strong>Smoke timing</strong> — przeciwnik widzi 4 herosów = 5ty może być blisko.<br>
+    <strong>Fałszywa presja</strong> — stań w fog koło linii. Przeciwnik musi szanować.<br>
+    <strong>TP tell</strong> — TP do towera = widzą. TP do creepów/warda = nie widzą.</p>
+  </div>
+</div>
+
+<div class="card card-highlight">
+  <strong>NIE POKAZUJ SIĘ:</strong> Im mniej przeciwnik wie gdzie jesteś, tym więcej musi szanować. Pokazywanie się = oddawanie info za darmo.
+</div>
+
+<!-- SEKCJA V: KOMUNIKACJA -->
+<h2 id="komunikacja">V. Komunikacja Timingów</h2>
+
+<h3>Co mówić</h3>
+
+<div class="card">
+  <p><strong>"BKB za 2 min"</strong> — team wie kiedy może walczyć z tobą.<br>
+  <strong>"Mam blinka, smoke?"</strong> — sygnał że jesteś gotowy do inicjacji.<br>
+  <strong>"Potrzebuję 800 golda"</strong> — konkretna info, team wie ile czekać.<br>
+  <strong>"Nie mogę walczyć, nie mam ulta"</strong> — team nie idzie 4v5 bez ciebie.<br>
+  <strong>"Rosh 20 min?"</strong> — propozycja objective'u z konkretnym timingiem.</p>
+</div>
+
+<h3>Czego NIE mówić</h3>
+
+<div class="card card-accent">
+  <p><strong>"need farm"</strong> — ile? Na co? To nic nie znaczy. Bądź konkretny.<br>
+  <strong>*cisza*</strong> — team nie czyta w myślach. Mów co robisz.<br>
+  <strong>"go fight"</strong> — bez kontekstu. Gdzie? Kiedy? Na kogo? Bezużyteczny call.<br>
+  <strong>"wtf no help"</strong> — po fakcie. Mów PRZED, nie flame'uj po.</p>
+</div>
+
+<div class="card card-highlight">
+  <strong>ZASADA:</strong> Konkretna info > ogólnikowe pierdolenie. "800g do BKB i walczymy" > "need farm".
+</div>
+
+<h3>Działanie na timingach</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>POWERSPIKE = AKCJA</strong></p>
+    <p>Masz blinka na 12 min? Nie farmisz dalej. IDZIESZ I ROBISZ.</p>
+    <p class="muted">Power spike ma okno. Za 5 min przeciwnik też będzie mieć odpowiedzi.</p>
+  </div>
+  <div class="card">
+    <p><strong>KOORDYNACJA</strong></p>
+    <p>"Mam blinka, mid ma ulta, pos4 ma vessel — WCHODZIMY"</p>
+    <p class="muted">Stackowanie power spike'ów = wygrany teamfight.</p>
+  </div>
+</div>
+
+<div class="card card-highlight" style="text-align: center; padding: 24px;">
+  <strong style="font-size: 1.3rem;">TIMING + KOMUNIKACJA + AKCJA = WYGRANA</strong><br>
+  <span class="muted">"800g do BKB i walczymy" > *cisza* > "kurwa czemu no help"</span>
+</div>
+
+<!-- SEKCJA VI: GANKING -->
+<h2 id="ganking">VI. Jak gankować</h2>
+
+<h3>Smoke Ganks</h3>
+
+<div class="card">
+  <p><strong>SMOKE BASICS:</strong></p>
+  <p>Smoke łamie się w 1025 range od enemy hero lub tower. Ward NIE łamie smoke. Rosh pit NIE łamie smoke.</p>
+  <p class="muted" style="margin-top: 8px;">Smoke ma 6 min restock. Max 3 w shop. Jeśli masz 3 smoke w shopie = twój team griefuje bo ich nie używa.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>KIEDY SMOKE:</strong></p>
+    <p>• Noc (mniejsza vision = łatwiej podejść)<br>
+    • Key target pokazuje się na mapie samotnie<br>
+    • Po wygranym teamfighcie → smoke na Rosh<br>
+    • Enemy ma wards na rzece — smoke omija warding<br>
+    • Chcesz zmusić fight przed enemy timing</p>
+  </div>
+  <div class="card">
+    <p><strong>JAK WYKONAĆ SMOKE:</strong></p>
+    <p>• Zbierzcie 3-4 herosów POZA MAPĄ — nie smokujcie pod wardem<br>
+    • Idź PRZEZ FOG, nie przez lane<br>
+    • Rozejdźcie się lekko żeby jeden AoE (Echo Slam, Ravage) nie zabił wszystkich<br>
+    • Ten kto initiate idzie PIERWSZY (Axe, Mars, ES)<br>
+    • Nie breakuj smoke przedwcześnie na creepach</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>PRO TIP:</strong> Przed smoke sprawdź na TAB ich itemy (Linken's, Manta, BKB, Ghost) żeby wiedzieć jak ich złapać i czym mogą się uratować.
+</div>
+
+<h3>Priorytet celu</h3>
+
+<div class="card card-highlight">
+  <strong>ZASADA #1:</strong> Gankujesz HIGHEST NETWORTH hero który jest na mapie i którego możesz zabić. Nie gankujesz supportów chyba że NAPRAWDĘ nie masz innej opcji.
+</div>
+
+<div class="card">
+  <p><strong>PRIORYTET CELU:</strong></p>
+  <p><strong>1. Enemy carry farming solo</strong> — idealny target. Opóźniasz jego timing, zdobywasz gold, może stracić buyback.<br>
+  <strong>2. Enemy mid</strong> — high networth, często sam na lane lub w triangle.<br>
+  <strong>3. Enemy offlane</strong> — jeśli ma key item timing (blink) i możesz go delay'ować.<br>
+  <strong>4. Supports</strong> — TYLKO jeśli naprawdę nikogo innego nie dajesz rady złapać.</p>
+</div>
+
+<div class="card card-accent">
+  <strong>WPIERDOL SCENARIO:</strong> Macie taki wpierdol że nie da się zabić żadnego core? OK — kill support SZYBKO i SPIERDOL zanim dojadą jego koledzy. Lepsze 1 kill na supporcie niż 0 killi i 3 śmierci bo próbowałeś dive'ować carry.
+</div>
+
+<div class="grid">
+  <div class="card card-success">
+    <p><strong>GOOD GANK:</strong></p>
+    <p>• 3 herosów smoke na enemy AM farmującego triangle<br>
+    • AM nie ma manta, nie ma linken<br>
+    • Kill w 5 sekund, out przed rotation<br>
+    • +500g each, AM -30 sec respawn + lost farm</p>
+  </div>
+  <div class="card card-danger">
+    <p><strong>BAD GANK:</strong></p>
+    <p>• 4 herosów smoke na enemy pos 5<br>
+    • Używacie wszystkie ulty<br>
+    • Kill za 150g<br>
+    • Enemy carry free farms przez 40 sekund bo was nie ma</p>
+  </div>
+</div>
+
+<!-- SEKCJA VII: LANING -->
+<h2 id="laning">VII. Jak wygrywać lane</h2>
+
+<h3>Cooldown abuse</h3>
+
+<div class="card card-highlight">
+  <strong>KLUCZOWA ZASADA:</strong> Patrz na COOLDOWNY enemy spelli. Kiedy enemy użyje key spell → jest SŁABY → ty WCHODZISZ.
+</div>
+
+<div class="card">
+  <p><strong>PRZYKŁADY:</strong></p>
+  <p><strong>LC użyła Overwhelming Odds?</strong> → 15 sec bez nuke, bez purge. Ona nie ma jak walczyć. Wchodzisz, tradeujesz, wygrywasz.<br>
+  <strong>Axe missed Call?</strong> → 17 sec bez disable. Darmowy harass, może nawet kill.<br>
+  <strong>Mars użył Spear?</strong> → 14 sec bez stun. Podejdź, bij go, zmuś do regena.<br>
+  <strong>WK użył Wraithfire Blast?</strong> → 8 sec bez slow/stun. Kite go, harass, on nie może odpowiedzieć.</p>
+</div>
+
+<div class="card card-accent">
+  <strong>MENTAL MODEL:</strong> Każdy hero ma "walczę teraz" spell i "nie walczę" window. Naucz się rozpoznawać kiedy enemy jest w którym stanie.
+</div>
+
+<h3>Trading i aggro</h3>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>KIEDY TRADE:</strong></p>
+    <p>• Enemy key spell on CD (patrz wyżej)<br>
+    • Masz więcej regen niż enemy<br>
+    • Twój support może dołączyć do walki<br>
+    • Masz creep advantage (więcej creepów)<br>
+    • Enemy ma mniej mana niż na pełny combo</p>
+  </div>
+  <div class="card">
+    <p><strong>KIEDY NIE TRADE:</strong></p>
+    <p>• Enemy ma full spells ready<br>
+    • Stoisz w enemy creep wave (aggro dmg)<br>
+    • Enemy ma więcej regen<br>
+    • Jesteś sam vs duo<br>
+    • Brakujący herosi na mapie (może gank)</p>
+  </div>
+</div>
+
+<div class="card">
+  <p><strong>CREEP AGGRO TRICK:</strong></p>
+  <p>Prawy klik na enemy hero (nawet poza zasięgiem) → creepy biegną do ciebie → możesz ściągnąć wave bliżej twojego towera.</p>
+  <p class="muted">Aggro ma 500 range trigger i 2.5 sec CD. Możesz ściągać creepy co 2.5 sec bez brania dmg.</p>
+</div>
+
+<h3>Lane equilibrium</h3>
+
+<div class="card card-accent">
+  <strong>GDZIE CHCESZ WAVE:</strong><br>
+  <strong>Jako carry:</strong> Blisko twojego towera — safe farm, enemy musi overextend żeby cię harass.<br>
+  <strong>Jako offlane:</strong> Za river, bliżej enemy tower — możesz cut wave, enemy carry nie może safe farm.
+</div>
+
+<div class="card">
+  <p><strong>JAK KONTROLOWAĆ WAVE:</strong></p>
+  <p>• Za dużo pushuje? → przestań atakować creepy, tylko last hit<br>
+  • Za bardzo under tower? → atakuj enemy creepy żeby pushować<br>
+  • Enemy pulluje? → block camp albo contest pull<br>
+  • Chcesz reset? → hard push pod tower, wave się resetuje</p>
+</div>
+
+<!-- SEKCJA VIII: TEAMFIGHTS -->
+<h2 id="teamfights">VIII. Jak wygrywać teamfighty</h2>
+
+<h3>Kiedy brać fight?</h3>
+
+<div class="card card-highlight">
+  <strong>PROSTA ZASADA:</strong> Jeśli wygrywasz teamfighty → FORCE FIGHTS, push objectives, nie daj enemy farmić.<br>
+  Jeśli PRZEGRYWASZ teamfighty → SPLIT PUSH, pick off pojedynczych herosów, unikaj 5v5.
+</div>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>MY WYGRYWAMY TF GDY:</strong></p>
+    <p>• Mamy lepszy teamfight (Enigma BH, Tide Ravage, Void Chrono)<br>
+    • Enemy key hero jest dead lub bez buyback<br>
+    • Mamy item advantage (my BKB, oni nie)<br>
+    • Mamy aegis<br>
+    • Mamy vision advantage (wiemy gdzie oni są)</p>
+  </div>
+  <div class="card">
+    <p><strong>ONI WYGRYWAJĄ TF GDY:</strong></p>
+    <p>• Mają wombo combo i my nie mamy odpowiedzi<br>
+    • Ich carry jest ahead (more items)<br>
+    • Nie mamy BKB a oni mają dużo disable<br>
+    • Mają lepszy late game i jesteśmy już late<br>
+    • Mamy key ultimates na CD</p>
+  </div>
+</div>
+
+<div class="card card-accent">
+  <strong>COUNTER PLAY:</strong> Enemy ma Enigma + Dark Seer + Sven? NIE 5-mankuj. Split push, pick off Enigma kiedy jest sam, graj 4-1 lub 3-2 split. Nie dawaj im perfect teamfight.
+</div>
+
+<h3>Target priority w teamfightach</h3>
+
+<div class="card">
+  <p><strong>GENERALNA PRIORYTETYZACJA:</strong></p>
+  <p><strong>1. Kto może was wipe'ować?</strong> → Kill first. Enigma, Void, Magnus — jeśli użyją ult, przegracie.<br>
+  <strong>2. Kto robi najwięcej damage?</strong> → Zwykle enemy carry. Jeśli możesz skoczyć na niego — zrób to.<br>
+  <strong>3. Kto ich healuje/save'uje?</strong> → Oracle, Dazzle, Omni. Jeśli poprzednie cele są nieosiągalne, zabij supporty.<br>
+  <strong>4. Kto jest najbliżej i łatwy do zabicia?</strong> → Czasem chaos jest OK. Zabij co możesz, zdobądź przewagę liczebną.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>JAKO CARRY:</strong></p>
+    <p>• NIE BĄDŹ PIERWSZY — czekaj aż fight się zacznie<br>
+    • Bij NAJBLIŻSZY cel który możesz bezpiecznie atakować<br>
+    • Nie skacz na backline jeśli musisz przez 4 herosów<br>
+    • PRZEŻYJ — martwy carry = 0 DPS</p>
+  </div>
+  <div class="card">
+    <p><strong>JAKO INITIATOR:</strong></p>
+    <p>• BĄDŹ PIERWSZY — twoja robota to zacząć<br>
+    • Cel: ICH CARRY albo największe zagrożenie<br>
+    • Powiedz "WCHODZĘ" przed skokiem<br>
+    • Commituj się — połowiczny skok = wipe<br>
+    • OK jeśli umrzesz, jeśli team może dokończyć robotę</p>
+  </div>
+</div>
+
+<h3>Pozycjonowanie</h3>
+
+<div class="card">
+  <p><strong>FRONT TO BACK:</strong></p>
+  <p><strong>FRONT:</strong> Initiator, offlane, tanky herosi. Absorb spelle, zaczynaj fight.<br>
+  <strong>MID:</strong> Mid hero, pos4. Follow up na initiation, damage i disable.<br>
+  <strong>BACK:</strong> Carry i pos5. Carry robi damage z safe distance, pos5 save'uje i heali.</p>
+</div>
+
+<div class="card card-accent">
+  <strong>POZYCJA > TARGETOWANIE:</strong> Lepiej bić creepy będąc safe niż bić enemy carry i umrzeć. Pozycja jest ważniejsza niż idealny wybór celu.<br><br>
+  <strong>Przykład:</strong> Grasz Drow. Enemy Axe stoi między tobą a ich Sniperem. NIE próbuj obejść Axe żeby bić Snipera — dostaniesz Call i umrzesz. Bij tego Axe. Tak, to tank. Tak, ma dużo armora. Ale martwa Drow robi 0 DPS, a żywa Drow bijąca tanka robi dużo DPS.
+</div>
+
+<div class="card card-highlight">
+  <strong>KIEDY DISENGAGE:</strong><br>
+  • 2+ sojuszników martwych, enemy full HP? WYCOFAJ SIĘ, nie "mszczij się".<br>
+  • Key ulty użyte i nie zabiły nikogo? Może się wycofać i poczekać na CD.<br>
+  • Enemy ma buyback, wy nie? Uważaj, jeden zły fight = przegrana gra.
+</div>
+
+<hr style="border: none; border-top: 2px solid var(--accent); margin: 40px 0;">
+
+<h2>TL;DR</h2>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>DAMAGE</strong></p>
+    <p>Physical → Armor<br>Magical → Magic Res / BKB<br>Pure → HP</p>
+  </div>
+  <div class="card">
+    <p><strong>ITEMIZACJA JAKO</strong></p>
+    <p>STR → Armlet, Deso, AC, Heart<br>AGI → Manta, BF/Maelstrom, Butterfly<br>INT → Kaya, Eul's, Aghs</p>
+  </div>
+</div>
+
+<div class="card">
+  <p><strong>ITEMIZACJA PRZECIWKO</strong></p>
+  <p>vs STR (tanki) → Deso, Halberd, Silver Edge, Vessel, Skadi<br>
+  vs AGI (carry) → Ghost, Halberd, Blade Mail, MKB<br>
+  vs INT (nukerzy) → BKB, Pipe, Glimmer, Linken's</p>
+</div>
+
+<div class="card">
+  <p><strong>TIMINGI</strong></p>
+  <p>Carry: farm → BKB → fight → late game<br>
+  Mid: TEMPO, use your spike<br>
+  Offlane: blink = fight time<br>
+  Support: enable, vision, acceptable deaths</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <p><strong>GANKING</strong></p>
+    <p>Target: highest networth na mapie<br>
+    Smoke: nocą, przez fog<br>
+    Supportów: tylko jak brak innych opcji</p>
+  </div>
+  <div class="card">
+    <p><strong>LANING</strong></p>
+    <p>Patrz na enemy cooldowny<br>
+    Spell na CD = jest słaby = WCHODZISZ<br>
+    Traduj kiedy masz przewagę</p>
+  </div>
+</div>
+
+<div class="card">
+  <p><strong>TEAMFIGHTS</strong></p>
+  <p>Wygrywamy TF? → force fights, push<br>
+  Przegrywamy TF? → split push, pick off<br>
+  Target: największe zagrożenie najpierw, przeżyj</p>
+</div>
+
+<div class="card card-highlight" style="text-align: center; padding: 24px; margin-top: 20px;">
+  <strong style="font-size: 1.5rem;">KOMUNIKUJ. DZIAŁAJ. NIE BĄD CICHO.</strong><br>
+  <span style="opacity: 0.9;">glhf</span>
+</div>
+
+<p style="text-align: center; margin-top: 40px; color: var(--text-muted);">
+  gitgud at dota — część druga<br>
+  <small>dla zielonych którzy chcą być mniej zieloni</small>
+</p>
+
+</body>
+</html>
